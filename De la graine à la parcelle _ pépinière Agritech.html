@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De la graine à la parcelle : la pépinière Agritech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3e8;--surface:#fbfdf8;--ink:#1c2a20;--muted:#5a6a5e;--leaf:#2f7a3c;--soil:#8a5a34;--sky:#2b6f8e;--line:#cfdcc8;--warn:#b4531f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#142019;--surface:#1c2c22;--ink:#e6efe2;--muted:#9db1a1;--leaf:#6fc27d;--soil:#d1a073;--sky:#6db8d8;--line:#2f4536;--warn:#f0985f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#142019;--surface:#1c2c22;--ink:#e6efe2;--muted:#9db1a1;--leaf:#6fc27d;--soil:#d1a073;--sky:#6db8d8;--line:#2f4536;--warn:#f0985f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700}
+h3{font-size:1.15rem}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+main,header,nav{max-width:980px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;padding-top:14px;font-size:.95rem}
+section{padding:46px 0 10px}
+.lead{color:var(--muted);max-width:60ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:700px){.grow,.two{grid-template-columns:1fr !important}}
+input[type=range]{width:100%;accent-color:var(--leaf)}
+.stage{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:700;color:var(--leaf)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.tab{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:8px}
+button[aria-selected=true]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.meter{display:flex;justify-content:space-between;font-weight:600;margin-top:12px}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;border-left:6px solid var(--leaf);background:var(--bg);font-weight:600}
+.status.bad{border-color:var(--warn)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+video{width:100%;aspect-ratio:16/9;background:#0006;border-radius:10px;display:block}
+.vid p{margin:.5em 0 0;font-size:.95rem;color:var(--muted)}
+input[type=text]{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+label{font-weight:600;display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.cell{aspect-ratio:1;padding:0;font-size:.8rem;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--leaf) 18%,var(--surface))}
+.cell.nurs{background:var(--soil);color:#fff}
+.cell.pick{background:var(--sky);color:#fff;border-color:var(--sky)}
+footer{padding:40px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){#stem,#leaves{transition:all .5s ease}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Sections"><a href="#croissance">Croissance</a><a href="#pepiniere">Pépinière</a><a href="#capteurs">Capteurs</a><a href="#panneaux">Panneaux laser</a><a href="#drone">Drone</a><a href="#videos">Vidéos</a></nav>
+<section style="padding-top:40px">
+<h1>De la graine à la parcelle</h1>
+<p class="lead">Monte une pépinière, laisse les capteurs surveiller les plants, puis prépare le champ de culture vivrière. Teste chaque étape ci-dessous.</p>
+</section>
+</header>
+<main>
+
+<section id="croissance">
+<h2>Comment une plante grandit</h2>
+<div class="panel grow">
+<svg viewBox="0 0 240 240" role="img" aria-label="Schéma d’une plante qui grandit" width="100%">
+<rect x="0" y="190" width="240" height="50" fill="var(--soil)" opacity=".85" rx="6"/>
+<g id="plant">
+<ellipse id="seed" cx="120" cy="200" rx="9" ry="6" fill="#d9b66a"/>
+<line id="stem" x1="120" y1="195" x2="120" y2="195" stroke="var(--leaf)" stroke-width="6" stroke-linecap="round"/>
+<g id="leaves" fill="var(--leaf)"></g>
+<circle id="flower" cx="120" cy="195" r="0" fill="#e8a53a"/>
+</g>
+</svg>
+<div>
+<div class="stage" id="stName"></div>
+<p id="stText"></p>
+<label for="stage">Fais avancer le temps</label>
+<input type="range" id="stage" min="0" max="4" step="1" value="0">
+</div>
+</div>
+</section>
+
+<section id="pepiniere">
+<h2>Réaliser une pépinière en 4 étapes</h2>
+<div class="panel">
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="tabBody" role="tabpanel"></div>
+</div>
+</section>
+
+<section id="capteurs">
+<h2>Les capteurs de la pépinière</h2>
+<p class="lead">Déplace les curseurs pour simuler les mesures. La page applique la même règle que ton programme : le sol est sec quand l’humidité passe sous 30 %.</p>
+<div class="panel two">
+<div>
+<label for="hum">Humidité du sol : <span id="humV"></span> %</label>
+<input type="range" id="hum" min="0" max="100" value="45">
+<label for="tmp" style="margin-top:14px">Température : <span id="tmpV"></span> °C</label>
+<input type="range" id="tmp" min="5" max="50" value="28">
+<label for="lux" style="margin-top:14px">Lumière : <span id="luxV"></span> lux</label>
+<input type="range" id="lux" min="0" max="20000" step="500" value="9000">
+</div>
+<div id="alerts"></div>
+</div>
+</section>
+
+<section id="panneaux">
+<h2>Panneaux d’identification (découpe laser)</h2>
+<div class="panel two">
+<div>
+<label for="pn">Nom de la parcelle</label>
+<input type="text" id="pn" value="Parcelle A1" maxlength="18">
+<label for="pc">Culture</label>
+<input type="text" id="pc" value="Tomate" maxlength="18">
+<label for="pd">Date de semis</label>
+<input type="text" id="pd" value="12/12/2026" maxlength="12">
+<p class="lead" style="font-size:.9rem">Le contour et le texte du schéma sont les tracés à envoyer à la découpeuse laser.</p>
+</div>
+<svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Aperçu du panneau">
+<path d="M20 20 H280 V130 H165 L150 160 L135 130 H20 Z" fill="#d8b98a" stroke="#6b4423" stroke-width="3"/>
+<circle cx="38" cy="38" r="5" fill="none" stroke="#6b4423" stroke-width="2"/>
+<circle cx="262" cy="38" r="5" fill="none" stroke="#6b4423" stroke-width="2"/>
+<text id="svN" x="150" y="62" text-anchor="middle" font-size="26" font-weight="700" fill="#3b2412" font-family="Bricolage Grotesque,sans-serif"></text>
+<text id="svC" x="150" y="94" text-anchor="middle" font-size="20" fill="#3b2412"></text>
+<text id="svD" x="150" y="118" text-anchor="middle" font-size="14" fill="#3b2412"></text>
+</svg>
+</div>
+</section>
+
+<section id="drone">
+<h2>Repérage par drone de la parcelle de repiquage</h2>
+<p class="lead">Vue du dessus simulée. Les cases brunes sont la pépinière. Clique sur une case verte pour choisir la parcelle de repiquage.</p>
+<div class="panel two">
+<div class="grid" id="map" role="group" aria-label="Carte de la zone"></div>
+<div><h3 id="mapT">Aucune parcelle choisie</h3><p id="mapP">Choisis une zone plane, proche de l’eau et éloignée de l’ombre des arbres.</p></div>
+</div>
+</section>
+
+<section id="videos">
+<h2>Nos capsules vidéo</h2>
+<div class="vids">
+<div class="vid"><video controls preload="none" aria-label="Capsule 1">  </video><p><strong>1. Semer en pépinière</strong><br>Ajoute ta vidéo : remplace l’attribut src de la balise video.</p></div>
+<div class="vid"><video controls preload="none" aria-label="Capsule 2"></video><p><strong>2. Installer les capteurs</strong></p></div>
+<div class="vid"><video controls preload="none" aria-label="Capsule 3"></video><p><strong>3. Découper les panneaux</strong></p></div>
+<div class="vid"><video controls preload="none" aria-label="Capsule 4"></video><p><strong>4. Survol par drone</strong></p></div>
+</div>
+</section>
+</main>
+<footer>Projet pédagogique Agritech · salon de vulgarisation agricole</footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+// Croissance
+var ST=[["Graine","La graine est au repos. Elle attend de l’eau, de la chaleur et de l’air."],["Germination","La racine sort en premier, puis la tige perce le sol."],["Plantule","Les premières feuilles captent la lumière et la plante fabrique son énergie."],["Croissance","La tige s’allonge et de nouvelles feuilles apparaissent. Elle a besoin d’eau régulière."],["Floraison","Les fleurs apparaissent. Elles donneront les fruits à récolter."]];
+var H=[0,8,30,75,110];
+function plant(){
+ var s=+$("stage").value,h=H[s];
+ $("stName").textContent=ST[s][0];$("stText").textContent=ST[s][1];
+ $("seed").style.opacity=s===0?1:.35;
+ var st=$("stem");st.setAttribute("y2",195-h);
+ var n=s<2?0:s,g="";
+ for(var i=0;i<n;i++){var y=190-h*(i+1)/(n+1)-6,d=i%2?1:-1;
+  g+='<ellipse cx="'+(120+d*18)+'" cy="'+y+'" rx="16" ry="7" transform="rotate('+(d*-25)+' '+(120+d*18)+' '+y+')"/>';}
+ $("leaves").innerHTML=g;
+ var f=$("flower");f.setAttribute("cy",195-h-4);f.setAttribute("r",s===4?11:0);
+}
+$("stage").addEventListener("input",plant);plant();
+// Pépinière
+var T=[["Choisir le site","Un endroit plat, proche d’un point d’eau, protégé du vent fort et avec de la lumière douce. Prévois un ombrage partiel."],["Préparer le substrat","Mélange terre fine, compost mûr et sable. Il doit retenir l’eau tout en laissant circuler l’air. Remplis les sachets ou les bacs."],["Semer et arroser","Sème à une profondeur égale à deux fois la taille de la graine. Arrose en pluie fine, matin et soir au début."],["Suivre et endurcir","Surveille l’humidité avec les capteurs. Une à deux semaines avant le repiquage, réduis l’ombrage pour habituer les plants au plein soleil."]];
+var tabs=$("tabs");
+T.forEach(function(t,i){var b=document.createElement("button");b.setAttribute("role","tab");b.textContent=(i+1)+". "+t[0];
+ b.onclick=function(){sel(i)};tabs.appendChild(b)});
+function sel(i){[].forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i)});
+ $("tabBody").innerHTML="<h3>"+T[i][0]+"</h3><p>"+T[i][1]+"</p>"}
+sel(0);
+// Capteurs
+function cap(){
+ var humidite=+$("hum").value,t=+$("tmp").value,l=+$("lux").value;
+ $("humV").textContent=humidite;$("tmpV").textContent=t;$("luxV").textContent=l;
+ var solSec=humidite<30;
+ var a=[[solSec,"Sol sec : lancer l’arrosage.","Sol suffisamment humide."],[t>35,"Trop chaud : ajouter de l’ombrage.","Température correcte."],[l<3000,"Manque de lumière : dégager l’ombre.","Lumière suffisante."]],h="";
+ a.forEach(function(x){h+='<div class="status'+(x[0]?' bad':'')+'">'+(x[0]?x[1]:x[2])+'</div>'});
+ $("alerts").innerHTML=h;
+}
+["hum","tmp","lux"].forEach(function(i){$(i).addEventListener("input",cap)});cap();
+// Panneau
+function pan(){$("svN").textContent=$("pn").value;$("svC").textContent=$("pc").value;$("svD").textContent="Semis : "+$("pd").value}
+["pn","pc","pd"].forEach(function(i){$(i).addEventListener("input",pan)});pan();
+// Carte drone
+var map=$("map"),cur=null,rows="ABCD";
+for(var r=0;r<4;r++)for(var c=0;c<6;c++){(function(r,c){
+ var b=document.createElement("button");b.className="cell"+(r===0&&c<2?" nurs":"");
+ var id=rows[r]+(c+1);b.textContent=id;
+ if(r===0&&c<2){b.disabled=true;b.setAttribute("aria-label","Pépinière "+id)}
+ else b.onclick=function(){if(cur)cur.classList.remove("pick");cur=b;b.classList.add("pick");
+  $("mapT").textContent="Parcelle "+id+" choisie";
+  $("mapP").textContent="Les plants de la pépinière seront repiqués ici. Vérifie au sol la pente, le drainage et l’accès à l’eau."};
+ map.appendChild(b)})(r,c)}
+</script>
+</body>
+</html>
