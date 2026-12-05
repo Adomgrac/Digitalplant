@@ -4,25 +4,30 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width= device-width,initial-scale=1.0"/>
         <title>Ma Pépinière</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="acceuil.css">
     </head>
-    <body>
+    <body id="haut">
         <section class="fond">
-        <header>
-            <img src="image/mapépinière.png" alt="logo de ma pépinière" width="150" height="auto">
-            <nav>
-                <a class="accueil" href="accueil">Accueil</a>
-                <a href="découvrir">Découvrir</a>
-                <a href="contac">Contact</a>
-                <a href="à propos">	&Agrave;propos</a>
-            </nav>
-            <a class="data" href="connexion">Connexion</a>
-        </header><br>
-        <br>
-        <main>
-            <h1>Pépinière Numérique de Plante</h1>
-            <h3>Apprendre à semer , apprendre à nourrir facilement</h3>
+            <header>
+                <img src="image/mapépinière.png" alt="logo de ma pépinière">
+                <nav>
+                    <a class="actif" href="./accueil.html">Accueil</a>
+                    <a href="./menu.html">Découvrir</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#apropos">À propos</a>
+                </nav>
+                <a class="data" href="./formulaire.html">Connexion</a>
+            </header>
+            <div class="texte-fond">
+                <h1>Pépinière Numérique de Plantes</h1>
+                <h3>Apprendre à semer, apprendre à nourrir facilement</h3>
+                <img class="photo-piment" src="image/Arrosage1.jpg" alt="Arrosage d'une pépinière">
+            </div>
         </section>
+        <main>
             <div class="bloc">
                 <div>
                     <h1>Découvrir les principales<br>étapes d'une bonne pépinière</h1>
@@ -30,18 +35,24 @@
                 <div>
                     <h3>Avec toutes ses informations réunies en un seul endroit , profitez d'une expérience simple , complète.</h3> 
                 </div>
-            </div>                                   
-            <strong>&Agrave;propos</strong>
-            <h3>Nous apprenons aux personnes à semer, produire des plants et préparer leur parcelle, de la pépinière jusqu'à la culture vivrière, en s'adaptant à leurs moyens.</h3>
-        </main>
-        <flooter>
-            <section>
-                <strong>Contact</strong>
-                <h3>Une question ? &Egrave;crivez nous                   Bonjour@Mapépinière.test.</h3>
-                <img src="image/Tiktok.jpg" alt="image" width="150" height="auto">
-                <img src="image/whatsapp.jpg" alt="image" width="150" height="auto">
-                <img src="image/Facebook.jpg" alt="image" width="150" height="auto">
+            </div> 
+            <img class="photo-piment" src="image/Arrosage1.jpg" alt="Arrosage d'une pépinière">                                  
+            <section class="apropos" id="apropos">
+                <h2>À propos</h2>
+                <h3>Nous apprenons aux personnes à semer, produire des plants et préparer leur parcelle, de la pépinière jusqu'à la culture vivrière, en s'adaptant à leurs moyens.</h3>
             </section>
+        </main>
+        <flooter id="contact">
+            <h2>Contact</h2>
+            <div class="contact-infos">
+                <p>Une question ? Écrivez-nous</p>
+                <p>Bonjour@Mapépinière.test</p>
+            </div>
+            <div class="reseaux">
+                <a href="#"><img src="image/Tiktok.jpg" alt="TikTok"></a>
+                <a href="#"><img src="image/Facebook.jpg" alt="Facebook"></a>
+                <a href="#"><img src="image/whatsapp.jpg" alt="WhatsApp"></a>
+            </div>
         </flooter>
     </body>
 </html>
